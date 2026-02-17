@@ -1,0 +1,29 @@
+-- SELECT
+SELECT * FROM ecommerce_dataset;
+
+-- WHERE QUERY
+SELECT *FROM ecommerce_dataset WHERE `COL 3` = 'Female';
+
+-- ORDER BY QUERY
+SELECT *
+FROM ecommerce_dataset
+ORDER BY `COL 1` DESC;
+   
+-- GROUP BY QUERY
+SELECT `COL 5` AS day,
+       SUM(`COL 1`) AS total_sales
+FROM ecommerce_dataset
+GROUP BY `COL 5`;
+
+SELECT *FROM ecommerce_dataset
+WHERE `COL 1` >
+(SELECT AVG(`COL 1`)
+   FROM ecommerce_dataset
+);
+
+SELECT * FROM daily_sales;
+
+-- CREATE INDEX
+CREATE INDEX idx_day
+ON ecommerce_dataset(`COL 5`);
+
